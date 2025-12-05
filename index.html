@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Dental Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a1a;
+            overflow: hidden;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0a2463 0%, #247ba0 100%);
+        }
+
+        .slide {
+            width: 90%;
+            max-width: 1200px;
+            height: 85vh;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            display: none;
+            flex-direction: column;
+            padding: 50px;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        /* Title Slide */
+        .slide-title {
+            background: linear-gradient(135deg, #0a2463 0%, #247ba0 100%);
+            color: white;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .title-content h1 {
+            font-size: 72px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .title-content h2 {
+            font-size: 40px;
+            font-weight: 300;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .title-content p {
+            font-size: 24px;
+            margin-top: 30px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        /* Clinical Cases Slides */
+        .slide-clinical {
+            background: white;
+        }
+
+        .slide-clinical h2 {
+            color: #0a2463;
+            font-size: 40px;
+            margin-bottom: 35px;
+            border-bottom: 4px solid #247ba0;
+            padding-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .case-container {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .case-image {
+            flex: 0 0 65%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .case-image img {
+            max-width: 100%;
+            max-height: 520px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            object-fit: contain;
+        }
+
+        .case-label {
+            text-align: center;
+            margin-top: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #0a2463;
+        }
+
+        .case-description {
+            flex: 0 0 35%;
+            background: #f0f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #247ba0;
+        }
+
+        .case-description h3 {
+            color: #0a2463;
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .case-description p {
+            color: #333;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 6px;
+        }
+
+        /* Volunteer Slides */
+        .slide-volunteer {
+            background: white;
+            justify-content: flex-start;
+        }
+
+        .slide-volunteer h2 {
+            color: #0a2463;
+            font-size: 44px;
+            margin-bottom: 30px;
+            border-bottom: 4px solid #247ba0;
+            padding-bottom: 15px;
+            font-weight: 600;
+            width: 100%;
+        }
+
+        .volunteer-content {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            flex: 1;
+        }
+
+        .volunteer-image {
+            flex: 0 0 45%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .volunteer-image img {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            object-fit: cover;
+        }
+
+        .volunteer-info {
+            flex: 0 0 55%;
+        }
+
+        .volunteer-info h3 {
+            color: #247ba0;
+            font-size: 28px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .volunteer-info p {
+            color: #333;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .achievement-badge {
+            display: inline-block;
+            background: #0a2463;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        /* Closing Slide */
+        .slide-closing {
+            background: linear-gradient(135deg, #0a2463 0%, #247ba0 100%);
+            color: white;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .closing-content h1 {
+            font-size: 64px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .closing-content h2 {
+            font-size: 36px;
+            font-weight: 300;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .closing-content p {
+            font-size: 18px;
+            margin: 15px 0;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 40px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        button {
+            background: #247ba0;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: #0a2463;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .slide-counter {
+            color: #0a2463;
+            font-weight: 600;
+            font-size: 16px;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        /* Keyboard hints */
+        .keyboard-hint {
+            position: fixed;
+            bottom: 10px;
+            right: 20px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 30px;
+                height: 90vh;
+            }
+
+            .case-container {
+                flex-direction: column;
+            }
+
+            .volunteer-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .volunteer-image {
+                flex: 0 0 100%;
+            }
+
+            .volunteer-info {
+                flex: 0 0 100%;
+            }
+
+            .title-content h1 {
+                font-size: 48px;
+            }
+
+            .title-content h2 {
+                font-size: 28px;
+            }
+
+            .controls {
+                width: 90%;
+                justify-content: space-around;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 1: Title -->
+        <div class="slide slide-title active">
+            <div class="title-content">
+                <h1>Professional Portfolio</h1>
+                <h2>Clinical Excellence & Community Service</h2>
+                <p>Dental Professional | Patient-Focused Care</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Esthetic Restorations -->
+        <div class="slide slide-clinical">
+            <h2>Esthetic Restorations</h2>
+            <div class="case-container">
+                <div class="case-image">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/cd896a6d-9ffe-4673-b555-c1e658a99430" alt="Before and After">
+                    <div class="case-label">Before & After Results</div>
+                </div>
+                <div class="case-description">
+                    <h3>Beautiful Smile Transformation</h3>
+                    <p><strong>Challenge:</strong> Patients wanted improved appearance and restored tooth structure</p>
+                    <p><strong>Solution:</strong> Professional esthetic restoration using quality materials and modern techniques</p>
+                    <p><strong>Result:</strong> Enhanced smile, improved confidence, natural-looking teeth</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Extraction -->
+        <div class="slide slide-clinical">
+            <h2>Tooth Extraction</h2>
+            <div class="case-container">
+                <div class="case-image">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/4cbe0a73-5ed8-4811-9a69-c21321ad31e1" alt="Before and After">
+                    <div class="case-label">Before & After Results</div>
+                </div>
+                <div class="case-description">
+                    <h3>Professional Tooth Extraction & Planning</h3>
+                    <p><strong>Challenge:</strong> Damaged teeth requiring careful removal</p>
+                    <p><strong>Solution:</strong> Strategic extraction with replacement planning for future restoration</p>
+                    <p><strong>Result:</strong> Restored oral function and comfortable bite alignment</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Removable Partial Denture -->
+        <div class="slide slide-clinical">
+            <h2>Removable Partial Denture Fabrication & Delivery</h2>
+            <div class="case-container">
+                <div class="case-image">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/2ff03f00-9bb1-4233-9c89-079ab069787d" alt="Before and After">
+                    <div class="case-label">Before & After Results</div>
+                </div>
+                <div class="case-description">
+                    <h3>Custom Denture Solution</h3>
+                    <p><strong>Challenge:</strong> Patient missing multiple teeth affecting function and appearance</p>
+                    <p><strong>Solution:</strong> Custom-made removable partial denture with perfect fit and comfort</p>
+                    <p><strong>Result:</strong> Restored chewing ability, natural appearance, high patient satisfaction</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Deep Scaling & Root Planning -->
+        <div class="slide slide-clinical">
+            <h2>Deep Scaling & Root Planning</h2>
+            <div class="case-container">
+                <div class="case-image">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/40366bd1-1200-4894-b1a9-4e7af686a5aa" alt="Before and After">
+                    <div class="case-label">Before & After Results</div>
+                </div>
+                <div class="case-description">
+                    <h3>Healthy Gums Restoration</h3>
+                    <p><strong>Challenge:</strong> Unhealthy gums affecting overall oral health and comfort</p>
+                    <p><strong>Solution:</strong> Deep cleaning and root planning treatment for gum health</p>
+                    <p><strong>Result:</strong> Healthier gums, improved oral hygiene, patient education on maintenance</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Comprehensive Treatment -->
+        <div class="slide slide-clinical">
+            <h2>Comprehensive Dental Treatment</h2>
+            <div class="case-container">
+                <div class="case-image">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/efc16cbc-7cbf-4923-b9f2-222cb16cf662" alt="Before and After">
+                    <div class="case-label">Before & After Results</div>
+                </div>
+                <div class="case-description">
+                    <h3>Complete Mouth Rehabilitation</h3>
+                    <p><strong>Challenge:</strong> Multiple dental issues requiring integrated comprehensive care</p>
+                    <p><strong>Solution:</strong> Coordinated treatment plan addressing all concerns systematically</p>
+                    <p><strong>Result:</strong> Optimal oral health, long-term stability, improved quality of life</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Taif Health Cluster -->
+        <div class="slide slide-volunteer">
+            <h2>Taif Health Cluster - Professional Collaboration</h2>
+            <div class="volunteer-content">
+                <div class="volunteer-image">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/20870d11-dc01-498b-9668-2b2212edb4ec" alt="Taif Health Cluster Conference">
+                </div>
+                <div class="volunteer-info">
+                    <h3>Healthcare Leadership Initiative</h3>
+                    <p>Participated in the Taif Health Cluster professional development program, collaborating with healthcare leaders and dental professionals across multiple specialties.</p>
+                    <p><strong>Key Activities:</strong></p>
+                    <ul style="margin-left: 20px; font-size: 16px; line-height: 1.8;">
+                        <li>Interdisciplinary professional networking</li>
+                        <li>Exchange of clinical best practices</li>
+                        <li>Contribution to healthcare advancement initiatives</li>
+                        <li>Mentorship and professional development</li>
+                    </ul>
+                    <div style="margin-top: 20px;">
+                        <span class="achievement-badge">Leadership</span>
+                        <span class="achievement-badge">Collaboration</span>
+                        <span class="achievement-badge">Excellence</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Saudi Dental Society -->
+        <div class="slide slide-volunteer">
+            <h2>Saudi Dental Society - Professional Engagement</h2>
+            <div class="volunteer-content">
+                <div class="volunteer-image">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/deb64645-1953-45d6-891c-0b3425666b84" alt="Saudi Dental Society Event">
+                </div>
+                <div class="volunteer-info">
+                    <h3>Community Outreach & Education</h3>
+                    <p>Active member of the Saudi Dental Society, demonstrating commitment to professional standards and community dental education initiatives.</p>
+                    <p><strong>Contributions:</strong></p>
+                    <ul style="margin-left: 20px; font-size: 16px; line-height: 1.8;">
+                        <li>Public dental awareness campaigns</li>
+                        <li>Professional display and education materials</li>
+                        <li>Community engagement for oral health</li>
+                        <li>Promotion of evidence-based dental practice</li>
+                    </ul>
+                    <div style="margin-top: 20px;">
+                        <span class="achievement-badge">Community Service</span>
+                        <span class="achievement-badge">Education</span>
+                        <span class="achievement-badge">Advocacy</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Community Dental Education -->
+        <div class="slide slide-volunteer">
+            <h2>Community Dental Education Program</h2>
+            <div class="volunteer-content">
+                <div class="volunteer-image">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/3cdf13ac-352d-4930-b28e-46d82e676363" alt="Community Dental Education">
+                </div>
+                <div class="volunteer-info">
+                    <h3>Grassroots Oral Health Initiative</h3>
+                    <p>Dedicated volunteer providing direct dental education to community members, with emphasis on preventive care and oral hygiene practices for all ages.</p>
+                    <p><strong>Program Impact:</strong></p>
+                    <ul style="margin-left: 20px; font-size: 16px; line-height: 1.8;">
+                        <li>Direct patient education and counseling</li>
+                        <li>Oral health awareness for underserved populations</li>
+                        <li>Preventive care promotion and guidance</li>
+                        <li>Accessible dental health information</li>
+                    </ul>
+                    <div style="margin-top: 20px;">
+                        <span class="achievement-badge">Patient Care</span>
+                        <span class="achievement-badge">Education</span>
+                        <span class="achievement-badge">Outreach</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Public Dental Awareness Campaign -->
+        <div class="slide slide-volunteer">
+            <h2>Public Dental Awareness Campaign</h2>
+            <div class="volunteer-content">
+                <div class="volunteer-image">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/7fa6d1f2-7300-427d-81ab-3b476fef42ab" alt="Dental Awareness Event">
+                </div>
+                <div class="volunteer-info">
+                    <h3>Community Health & Wellness Initiative</h3>
+                    <p>Organized and participated in public dental health awareness campaigns, reaching diverse community members with critical oral health information and services.</p>
+                    <p><strong>Event Achievements:</strong></p>
+                    <ul style="margin-left: 20px; font-size: 16px; line-height: 1.8;">
+                        <li>Large-scale community engagement events</li>
+                        <li>Dental health screening and consultation</li>
+                        <li>Interactive educational activities</li>
+                        <li>Promotion of preventive dentistry</li>
+                    </ul>
+                    <div style="margin-top: 20px;">
+                        <span class="achievement-badge">Event Organization</span>
+                        <span class="achievement-badge">Public Health</span>
+                        <span class="achievement-badge">Communication</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Public Health Clinical Initiative -->
+        <div class="slide slide-volunteer">
+            <h2>Public Health Clinical Initiative</h2>
+            <div class="volunteer-content">
+                <div class="volunteer-image">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/885c4179-6216-4d34-9e04-33d925921168" alt="Clinical Volunteer Service">
+                </div>
+                <div class="volunteer-info">
+                    <h3>Direct Patient Care & Education</h3>
+                    <p>Volunteered professional clinical expertise to provide direct patient care and comprehensive oral health consultation, demonstrating commitment to underserved populations.</p>
+                    <p><strong>Clinical Services Provided:</strong></p>
+                    <ul style="margin-left: 20px; font-size: 16px; line-height: 1.8;">
+                        <li>Comprehensive oral health assessment</li>
+                        <li>Patient consultation and treatment planning</li>
+                        <li>Clinical education and guidance</li>
+                        <li>Preventive care recommendations</li>
+                    </ul>
+                    <div style="margin-top: 20px;">
+                        <span class="achievement-badge">Clinical Service</span>
+                        <span class="achievement-badge">Patient Care</span>
+                        <span class="achievement-badge">Expertise</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Dental Screening & Health Promotion -->
+        <div class="slide slide-volunteer">
+            <h2>Dental Screening & Health Promotion</h2>
+            <div class="volunteer-content">
+                <div class="volunteer-image">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/c6666e6c-0da4-4470-a463-ef3a6326b855" alt="Dental Screening Program">
+                </div>
+                <div class="volunteer-info">
+                    <h3>Community Health Screening Program</h3>
+                    <p>Actively participated in dental screening initiatives providing accessible oral health services and education to community members in various settings.</p>
+                    <p><strong>Program Components:</strong></p>
+                    <ul style="margin-left: 20px; font-size: 16px; line-height: 1.8;">
+                        <li>Screening and early detection of dental diseases</li>
+                        <li>Patient education on oral hygiene</li>
+                        <li>Referral guidance for specialized care</li>
+                        <li>Health promotion and disease prevention</li>
+                    </ul>
+                    <div style="margin-top: 20px;">
+                        <span class="achievement-badge">Screening</span>
+                        <span class="achievement-badge">Prevention</span>
+                        <span class="achievement-badge">Health Promotion</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 13: Closing -->
+        <div class="slide slide-closing">
+            <div class="closing-content">
+                <h1>Thank You</h1>
+                <h2>Ready to Make a Difference in Oral Health</h2>
+                <p style="margin-top: 60px;">Professional dedication to patient care and community service</p>
+                <p style="font-size: 16px; margin-top: 40px; opacity: 0.8;">Portfolio showcasing clinical expertise and professional commitment</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button onclick="previousSlide()" id="prevBtn">← Previous</button>
+        <span class="slide-counter"><span id="currentSlide">1</span> / <span id="totalSlides">13</span></span>
+        <button onclick="nextSlide()" id="nextBtn">Next →</button>
+    </div>
+
+    <div class="keyboard-hint">Use ← → arrow keys or buttons to navigate</div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('currentSlide').textContent = currentSlide + 1;
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                showSlide(currentSlide + 1);
+            }
+        }
+
+        function previousSlide() {
+            if (currentSlide > 0) {
+                showSlide(currentSlide - 1);
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') previousSlide();
+        });
+
+        showSlide(0);
+    </script>
+</body>
+</html>
